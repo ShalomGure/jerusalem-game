@@ -58,7 +58,7 @@ const TEX={stone:ashlar('#d6c7a4',8,16,true),marble:marbleT(),pave:slabs('#d9cdb
 const cache={};
 function texMat(kind,rx,ry){rx=Math.max(1,Math.round(rx*2)/2);ry=Math.max(1,Math.round(ry*2)/2);const k=kind+rx+'_'+ry;
   if(cache[k])return cache[k];const t=TEX[kind].clone();t.repeat.set(rx,ry);t.needsUpdate=true;
-  return cache[k]=new THREE.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:{marble:.4,altar:.9}[kind]??.5,roughness:kind==='marble'?.5:.92})}
+  const m=new THREE.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:{marble:.4,altar:.9}[kind]??.5,roughness:kind==='marble'?.5:.92});m.userData.tex={kind,rx,ry};return cache[k]=m}
 const STONE=(w,h,d)=>texMat('stone',Math.max(w,d)/22,h/11);
 const MARBLE=(w,h,d)=>texMat('marble',Math.max(w,d)/26,h/13);
 const PAVE=(w,h,d)=>texMat('pave',w/22,d/22);

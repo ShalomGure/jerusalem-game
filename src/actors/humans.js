@@ -6,6 +6,7 @@ import {ENVMATS,M} from '../world/materials.js';
 import {inst} from '../world/helpers.js';
 import {levites,moveAgent,people,pick,rnd,route,turn,zones} from './crowd.js';
 import {live} from '../core/live.js';
+import {GFX} from '../core/quality.js';
 
 /* ---------- people: detailed bodies, animated on the GPU (bones: torso, head, arms, legs, skirt), near and far detail ---------- */
 const HUM=(()=>{
@@ -239,18 +240,18 @@ function putAnim(S,j,p){const o=j*4,a=S.A.iA.array;a[o]=p.ph2||0;a[o+1]=p.mvS||0
 function putMat(S,j,x,y,z,ry,sc){const e=S.im.instanceMatrix.array,o=j*16,c=Math.cos(ry)*sc,s=Math.sin(ry)*sc;
   e[o]=c;e[o+1]=0;e[o+2]=-s;e[o+3]=0;e[o+4]=0;e[o+5]=sc;e[o+6]=0;e[o+7]=0;e[o+8]=s;e[o+9]=0;e[o+10]=c;e[o+11]=0;e[o+12]=x;e[o+13]=y;e[o+14]=z;e[o+15]=1}
 const KIND=p=>(dress(p).F&((1<<G.PRIEST)|(1<<G.HP)|(1<<G.LEG)))?'spec':'civ';
-const NM={civ:90,spec:40};let frame=0;const P={},BASE={};
+const NM=GFX.nearPeople,NR=GFX.nearRadius,FAR2=GFX.farPeople**2;let frame=0;const P={},BASE={};
 function init(people){for(const k of['civ','spec']){BASE[k]=nearGeo(k);const list=people.filter(p=>KIND(p)===k);
     P[k]={list,near:mkIM(BASE[k],NM[k],true),far:mkIM(farGeo(k),Math.max(1,list.length),false),sel:[]};
     list.forEach((p,i)=>{p.ph2=Math.random()*6.3;p.mvS=0;p.fi=i;putCol(P[k].far,i,p)});
     for(const q in P[k].far.A)P[k].far.A[q].needsUpdate=true;scene.add(P[k].near.im,P[k].far.im);
     console.log('people verts',k,BASE[k].attributes.position.count,P[k].far.im.geometry.attributes.position.count,list.length)}}
 // called every frame; near people get the detailed body, the rest the simple one
-function update(people,cam,walking){frame++;const R2=walking?50*50:(cam.position.y<120?40*40:0),RS=walking?50*50:(cam.position.y<160?85*85:0),cx=cam.position.x,cy=cam.position.y,cz=cam.position.z;
+function update(people,cam,walking){frame++;const R2=walking?NR*NR:(cam.position.y<120?(NR*.8)**2:0),RS=walking?NR*NR:(cam.position.y<160?(NR*1.7)**2:0),cx=cam.position.x,cy=cam.position.y,cz=cam.position.z;
   for(const k in P){const Q=P[k],sel=Q.sel;sel.length=0;
     for(const p of Q.list){if(p.hide){putMat(Q.far,p.fi,0,-500,0,0,0);continue}const d2=(p.px-cx)**2+(p.py-cy)**2+(p.pz-cz)**2;p.d2=d2;if(d2<(k==='spec'?RS:R2)){sel.push(p);p.nf=frame}}
     if(sel.length>NM[k]){sel.sort((a,b)=>a.d2-b.d2);for(let i=NM[k];i<sel.length;i++)sel[i].nf=0;sel.length=NM[k]}
-    let fb=0;for(const p of Q.list){if(p.hide)continue;if(p.nf===frame||p.d2>1500*1500)putMat(Q.far,p.fi,0,-500,0,0,0);else{putMat(Q.far,p.fi,p.px,p.py,p.pz,p.ry,p.sc||1);putAnim(Q.far,p.fi,p);if(p.svc){const o=p.fi*4,b=Q.far.A.iB.array;b[o+2]=p.a1||0;b[o+3]=p.a2||0;fb=1}}}if(fb)Q.far.A.iB.needsUpdate=true;
+    let fb=0;for(const p of Q.list){if(p.hide)continue;if(p.nf===frame||p.d2>FAR2)putMat(Q.far,p.fi,0,-500,0,0,0);else{putMat(Q.far,p.fi,p.px,p.py,p.pz,p.ry,p.sc||1);putAnim(Q.far,p.fi,p);if(p.svc){const o=p.fi*4,b=Q.far.A.iB.array;b[o+2]=p.a1||0;b[o+3]=p.a2||0;fb=1}}}if(fb)Q.far.A.iB.needsUpdate=true;
     sel.forEach((p,j)=>{putMat(Q.near,j,p.px,p.py,p.pz,p.ry,p.sc||1);putCol(Q.near,j,p);putAnim(Q.near,j,p)});
     Q.near.im.count=sel.length;Q.near.im.instanceMatrix.needsUpdate=true;Q.far.im.instanceMatrix.needsUpdate=true;
     for(const q of['iA','iB','iC0','iC1','iC2','iC3'])Q.near.A[q].needsUpdate=true;Q.far.A.iA.needsUpdate=true}}

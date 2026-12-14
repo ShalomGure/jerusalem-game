@@ -1,5 +1,6 @@
 // Sky, sun, moon, stars and the time of day.
 import * as THREE from 'three';
+import {GFX} from '../core/quality.js';
 import {Sky} from 'three/addons/objects/Sky.js';
 import {$,ss} from '../core/util.js';
 import {renderer,scene} from '../core/renderer.js';
@@ -13,7 +14,7 @@ const mkSky=()=>{const s=new Sky();s.scale.setScalar(12000);const u=s.material.u
 const sky=mkSky();scene.add(sky);const envScene=new THREE.Scene();const sky2=mkSky();envScene.add(sky2);
 const envGround=new THREE.Mesh(new THREE.CircleGeometry(20000,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#9c8462'}));envGround.position.y=-60;envScene.add(envGround);
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null;
-const sun=new THREE.DirectionalLight(0xffffff,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sun=new THREE.DirectionalLight(0xffffff,3);sun.castShadow=GFX.shadowMap>0;sun.shadow.mapSize.set(GFX.shadowMap||1024,GFX.shadowMap||1024);
 Object.assign(sun.shadow.camera,{left:-340,right:340,top:340,bottom:-340,near:10,far:2600});sun.shadow.bias=-.0004;sun.shadow.normalBias=.6;
 sun.target.position.set(-20,0,-40);scene.add(sun,sun.target);
 const moon=new THREE.DirectionalLight(0x8fa8ff,0);moon.position.set(-400,600,300);scene.add(moon);
