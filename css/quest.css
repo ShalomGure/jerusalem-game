@@ -1,0 +1,42 @@
+#quest{position:fixed;z-index:12;top:calc(env(safe-area-inset-top) + 54px);inset-inline:12px;max-width:460px;margin-inline:auto;background:rgba(22,17,11,.86);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:none;backdrop-filter:blur(10px)}
+body.walk.questing #quest{display:block}
+body.walk #top p{display:none}
+.qh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.qh b{color:var(--gold);font-weight:700}.qh span{flex:1}
+.qh button{background:none;border:0;width:36px;height:36px;font-size:20px;color:var(--mute)}
+#qBody h3{font-size:20px;margin:2px 0 4px;color:#fff4dc}
+#qBody p{margin:0;font-size:15px;line-height:1.45}
+#qBody .src{font-size:12px;color:var(--mute);margin-top:6px}
+#qBody .ok{color:#9fd98a;font-weight:700;font-size:14px}
+#qBody .btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#qBody .btns button,#mlist button{background:var(--gold);color:#1a130a;border:0;border-radius:20px;padding:8px 16px;min-height:40px;font-weight:700}
+#qNav{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mute)}
+#qArrow{width:30px;height:30px;flex:none;transition:transform .15s linear}
+#act{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 150px);display:none;background:var(--gold);color:#1a130a;border:0;border-radius:28px;padding:12px 20px;min-height:56px;max-width:170px;font-weight:700;font-size:16px;box-shadow:0 0 0 0 rgba(226,181,82,.7);animation:pulse 1.4s infinite}
+body.walk #act.show{display:block}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(226,181,82,0)}}
+#mlist .sec{font-size:15px;color:var(--gold);margin:6px 0 -2px;font-family:Assistant,sans-serif;font-weight:700}
+#qBody .bad,#wRes .bad{color:#f08a6a;font-weight:700;font-size:14px;margin-top:4px}
+#warHud{position:fixed;z-index:12;top:calc(env(safe-area-inset-top) + 54px);inset-inline:12px;max-width:460px;margin-inline:auto;background:rgba(22,17,11,.88);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:none;backdrop-filter:blur(10px);max-height:60vh;overflow:auto}
+body.sieging #warHud{display:block}
+body.sieging #bar,body.sieging #tags,body.sieging #top p{display:none}
+#warHud label{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+body.sieging.playing #warHud{padding:8px 12px}body.sieging.playing #warHud .qh button{height:28px}
+#warHud .bar{height:10px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+#warHud .bar i{display:block;height:100%;width:100%;background:#e2b552;transition:width .2s}
+#warHud #wSally{background:#6fb7d9}
+#wRes p{margin:6px 0;font-size:15px;line-height:1.45}#wRes .src{font-size:12px;color:var(--mute)}#wRes .ok{color:#9fd98a;font-weight:700}#wRes .tip{color:#fff4dc;font-weight:600}
+#wRes .btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}#wRes .btns button{background:var(--gold);color:#1a130a;border:0;border-radius:20px;padding:8px 16px;min-height:44px;font-weight:700}
+#wTime{font-size:13px;color:var(--mute);margin-top:6px}
+#wAct{position:fixed;z-index:13;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 60px);display:none;background:#d9573b;color:#fff;border:0;border-radius:30px;padding:16px 28px;min-height:60px;font-size:20px;font-weight:700;animation:pulse 1s infinite}
+#wAct.show{display:block}
+#missions{position:fixed;inset:0;z-index:25;background:rgba(10,8,5,.7);display:none;place-items:center;padding:16px}
+#missions.open{display:grid}
+#missions>div{background:#1d1710;border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:20px}
+#missions h2{font-size:30px;color:var(--gold);margin-bottom:6px}
+#mlist{display:grid;gap:10px;margin-top:12px}
+#mlist article{border:1px solid rgba(226,181,82,.25);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03)}
+#mlist h3{font-size:21px;color:#fff4dc}
+#mlist p{margin:4px 0 10px;font-size:15px;color:#e8dcc2}
+#mlist .st{font-size:13px;color:#9fd98a;margin-inline-start:8px}
+#mClose{margin-top:12px;background:none;border:1px solid var(--line);border-radius:20px;padding:8px 16px;min-height:44px}

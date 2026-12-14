@@ -1,0 +1,10 @@
+#joy{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom) + 126px);width:128px;height:128px;border-radius:50%;background:rgba(20,16,11,.45);border:1px solid var(--line);z-index:11;display:none;touch-action:none;backdrop-filter:blur(4px)}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(226,181,82,.9);pointer-events:none}
+#run{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 150px);z-index:11;display:none;width:76px;height:76px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-weight:700;touch-action:none}
+#run.on{background:var(--gold);color:#1a130a}
+body.walk #joy,body.walk #run{display:block}
+#wchips{display:none}
+body.walk #chips{display:none}
+body.walk #wchips{display:flex}
+#chips .go{background:var(--gold);color:#1a130a;border-color:var(--gold)}
+@media(min-width:900px) and (hover:hover){body.walk #joy{opacity:.6}}
