@@ -1,0 +1,11 @@
+#bar{position:fixed;bottom:0;inset-inline:0;z-index:10;padding:22px 0 calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(transparent,rgba(12,9,6,.85) 35%)}
+#chips,#wchips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+#wchips{display:none}#chips::-webkit-scrollbar,#wchips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:9px 15px;min-height:44px;font-size:15px;font-weight:600;backdrop-filter:blur(8px)}
+.chip.on{background:var(--gold);color:#1a130a;border-color:var(--gold)}
+#timeRow{display:flex;align-items:center;gap:12px;padding:0 16px}
+#timeRow label{font-size:14px;color:var(--mute);flex:none}
+#clock{font-family:"Frank Ruhl Libre",serif;font-size:20px;color:#fff4dc;flex:none;width:3.2em;text-align:center;direction:ltr}
+#time{flex:1;accent-color:var(--gold);height:44px}
+#flow{flex:none;font-size:14px;background:none;border:1px solid var(--line);border-radius:18px;padding:6px 12px;min-height:40px}
+#flow.on{background:var(--gold);color:#1a130a}

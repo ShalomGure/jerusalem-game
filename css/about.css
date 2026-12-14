@@ -1,0 +1,8 @@
+#about{position:fixed;inset:0;z-index:25;background:rgba(10,8,5,.7);display:none;place-items:center;padding:16px}
+#about.open{display:grid}
+#about>div{background:#1d1710;border:1px solid var(--line);border-radius:18px;max-width:620px;max-height:84vh;overflow:auto;padding:22px}
+#about h2{font-size:30px;color:var(--gold);margin-bottom:10px}
+#about h3{font-size:19px;margin:14px 0 4px;color:#fff4dc}
+#about p,#about li{color:#e8dcc2;font-size:15px}
+#about ul{padding-inline-start:20px;margin:4px 0}
+#about button{margin-top:14px;background:var(--gold);color:#1a130a;border:0;border-radius:22px;padding:10px 20px;min-height:44px;font-weight:700}

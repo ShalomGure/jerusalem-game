@@ -1,0 +1,10 @@
+#sheet{position:fixed;z-index:20;inset-inline:0;bottom:0;max-height:52vh;overflow:auto;background:rgba(24,19,13,.94);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .35s ease;backdrop-filter:blur(12px)}
+#sheet.open{transform:none}
+#sheet h2{font-size:28px;color:var(--gold);font-weight:700;margin-bottom:8px;padding-inline-end:48px}
+#sheet p{margin:0 0 10px;max-width:68ch}
+#sheet q{display:block;quotes:none;font-family:"Frank Ruhl Libre",serif;font-size:18px;border-inline-start:3px solid var(--gold);padding-inline-start:12px;margin:4px 0 12px;color:#fff4dc}
+#sheet .src{font-size:13px;color:var(--mute);border-top:1px solid rgba(255,255,255,.1);padding-top:8px}
+#sheet .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:0;font-size:22px}
+#sheet .nav{display:flex;gap:8px;margin-top:10px}
+#sheet .nav button{background:none;border:1px solid var(--line);border-radius:20px;padding:8px 14px;min-height:44px}
+@media(min-width:900px){#sheet{inset-inline-start:16px;inset-inline-end:auto;width:420px;bottom:150px;border-radius:18px;border:1px solid var(--line);max-height:60vh;transform:translateX(120%)}#sheet.open{transform:none}}

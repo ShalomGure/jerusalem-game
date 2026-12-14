@@ -1,0 +1,31 @@
+#duelHud{position:fixed;z-index:13;top:calc(env(safe-area-inset-top) + 54px);left:50%;transform:translateX(-50%);display:none;align-items:center;gap:10px;background:rgba(22,17,11,.84);border:1px solid var(--line);border-radius:16px;padding:6px 8px 6px 14px;backdrop-filter:blur(8px);white-space:nowrap}
+body.dueling #duelHud{display:flex}
+#dHearts{display:flex;gap:4px}#dHearts svg{width:26px;height:26px;display:block}
+#dWave{font-size:13px;color:var(--mute);font-weight:700}
+#dQuit{background:none;border:0;width:36px;height:36px;font-size:20px;color:var(--mute)}
+body.dueling #quest,body.dueling #act,body.dueling #talkBtn,body.dueling #rideBtn,body.dueling #run,body.dueling #jump,body.dueling #tags,body.dueling #bar,body.dueling #top{display:none!important}
+body.dueling #mini{display:none!important}
+body.dueling #joy{bottom:calc(env(safe-area-inset-bottom) + 28px)}
+.dBtn{position:fixed;z-index:13;display:none;border-radius:50%;border:2px solid rgba(255,255,255,.28);font-weight:700;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 4px 14px rgba(0,0,0,.45);padding:0}
+.dBtn svg{width:36px;height:36px;pointer-events:none}.dBtn span{pointer-events:none}
+body.dueling.dfight .dBtn{display:flex}
+#dStab{right:16px;bottom:calc(env(safe-area-inset-bottom) + 40px);width:100px;height:100px;background:#c9472d;color:#fff}
+#dBlock{right:128px;bottom:calc(env(safe-area-inset-bottom) + 24px);width:90px;height:90px;background:rgba(36,56,82,.94);color:#fff}
+#dBlock.on{background:#6fb7d9;color:#10202c;transform:scale(1.07)}#dStab.on{transform:scale(.92);background:#f0805f}
+#hurt{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,transparent 42%,rgba(200,30,20,.62))}
+#dBanner{position:fixed;z-index:13;left:50%;top:32%;transform:translate(-50%,-50%);font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(34px,9vw,58px);color:#fff4dc;text-shadow:0 3px 18px rgba(0,0,0,.85);pointer-events:none;opacity:0;transition:opacity .35s;text-align:center;line-height:1.1}
+#dBanner small{display:block;font-family:Assistant,sans-serif;font-size:16px;font-weight:700;color:#f4ecda;width:min(80vw,420px);margin:8px auto 0}
+#dBanner.show{opacity:1}
+#duelCard{position:fixed;z-index:24;inset:0;display:none;place-items:center;padding:16px;background:rgba(10,8,5,.55)}
+#duelCard.open{display:grid}
+#duelCard>div{background:#1d1710;border:1px solid var(--line);border-radius:18px;max-width:480px;width:100%;max-height:84vh;overflow:auto;padding:20px}
+#duelCard h2{font-size:28px;color:var(--gold);margin-bottom:6px}
+#duelCard p,#duelCard li{color:#e8dcc2;font-size:15px;margin:4px 0}
+#duelCard b{color:#fff4dc}
+#duelCard ul{padding-inline-start:20px;margin:6px 0}
+#duelCard .keys{font-size:13px;color:var(--mute)}
+#duelCard .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#duelCard .btns button{background:var(--gold);color:#1a130a;border:0;border-radius:22px;padding:10px 20px;min-height:46px;font-weight:700;font-size:16px}
+#duelCard .btns .sec{background:none;color:var(--ink);border:1px solid var(--line)}
+#dPop{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+#dPop div{position:absolute;left:0;top:0;font-weight:800;font-size:18px;text-shadow:0 2px 8px rgba(0,0,0,.9);white-space:nowrap}

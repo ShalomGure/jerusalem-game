@@ -1,0 +1,30 @@
+#tr{position:fixed;inset:0;z-index:27;display:none;place-items:center;background:rgba(10,8,5,.55);padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+#tr.open{display:grid}
+#tr .card{background:#f6ecd3;color:#2a1d0e;border-radius:18px;max-width:440px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:18px;line-height:1.5;text-align:start}
+#tr .who{font-weight:800;color:#7a4a12;font-size:20px;margin-bottom:4px}
+#tr .tag{display:inline-block;background:#7a4a12;color:#fff4dc;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700;margin:4px 0}
+#tr p{margin:6px 0 10px}#tr p.q{font-size:20px;font-weight:700}#tr p.next{font-weight:700}#tr p.big{font-size:20px}
+#tr button{font:inherit;border:0;border-radius:14px;min-height:52px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+#tr button.go{display:block;width:100%;margin-top:10px;background:#7a4a12;color:#fff4dc;font-weight:800;font-size:19px}
+#tr button.snd{background:#e6d6b0;color:#2a1d0e;min-height:44px;font-size:16px}
+#tr .btns,#tr .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#tr .btns .go{flex:1;margin:0}
+#tr .opts{display:grid;gap:8px}#tr button.opt{background:#fffaf0;border:2px solid #c9a86a;color:#2a1d0e;font-weight:700;font-size:19px;text-align:center}
+#tr button.right{background:#cfe8b8!important;border-color:#5d8a3a!important}#tr button.wrong{background:#f3c9bd!important;border-color:#b5523a!important;opacity:.75}
+#tr .msg{min-height:1.4em;margin:8px 0;color:#8a3a1e;font-weight:700}#tr .msg.ok{color:#2f5d1e}#tr .msg b{display:block}
+#tr .src{font-size:13px;color:#6d5d45;margin-top:4px;font-weight:400}
+#tr .game{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}#tr .game.coin{grid-template-columns:repeat(3,1fr)}#tr .game.box{grid-template-columns:repeat(2,1fr)}
+#tr button.tile{background:#fffaf0;border:2px solid #c9a86a;color:#2a1d0e;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;font-weight:700;padding:8px 4px}
+#tr button.tile .e{font-size:36px;line-height:1.1}#tr button.tile.lit{background:#ffe08a;transform:scale(1.08);transition:transform .1s}
+#tr .game.stone{display:block}#tr .wall,#tr .pile{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+#tr .wall{background:#cdbb92;padding:10px;border-radius:10px}#tr button.hole{height:48px;min-height:48px;padding:0;background:#5b4a32;border:2px dashed #2a1d0e}#tr button.hole.full{background:#e9dcc0;border:2px solid #8a7550}
+#tr button.stone{height:48px;min-height:48px;padding:0;background:#e9dcc0;border:2px solid #8a7550}#tr button.stone.sel{outline:4px solid #e2b552}
+#tr .lv{font-size:64px;text-align:center}#tr .lv.shake{animation:trShake .5s}@keyframes trShake{25%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}75%{transform:rotate(-8deg)}}
+#tr .game.torches{display:flex;justify-content:center;gap:14px}#tr button.torch{font-size:40px;width:76px;height:76px;background:#3a2c18;filter:grayscale(.8) brightness(.7)}#tr button.torch.lit{filter:none;background:#ffcf5a;transform:scale(1.12)}
+#tr .cnt{text-align:center;font-weight:800;font-size:20px}
+#tr .gem{font-size:72px;text-align:center;line-height:1.2}#tr h3{font-size:22px;color:#5a3509;margin:4px 0}
+#tr .scroll{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:10px 0;padding:8px;background:#ead9b0;border-radius:12px}
+#tr .scroll span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;border:2px solid #b89a5e;color:#9a7f4e}
+#tr .scroll span.on{background:#7a4a12;color:#fff4dc;border-color:#7a4a12}
+#tr .cert{text-align:center}#tr .cert input{font:inherit;font-size:20px;width:100%;padding:10px;border-radius:12px;border:2px solid #c9a86a;background:#fffaf0;text-align:center}
+#tr .bagl{font-size:28px;letter-spacing:4px;margin:6px 0}
+#mlist .trc{border-color:rgba(226,181,82,.7);background:rgba(226,181,82,.08)}#mlist .trc .btns{display:flex;gap:8px;flex-wrap:wrap}#mlist .trc .btns button{flex:1}

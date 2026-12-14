@@ -1,0 +1,28 @@
+#modes{position:fixed;inset:0;z-index:29;display:none;overflow:auto;background:radial-gradient(circle at 50% 28%,rgba(58,44,24,.5),rgba(12,9,6,.93) 72%);padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 22px)}
+#modes.open{display:block}
+#modes .in{position:relative;max-width:980px;margin:0 auto;text-align:center}
+#modes h1{font-size:clamp(32px,7vw,54px);font-weight:900;color:var(--gold);margin-top:3vh}
+#modes .sub{color:var(--mute);margin:.4em 0 1.3em;font-size:16px}
+#modes .cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){#modes .cards{grid-template-columns:repeat(3,1fr)}#modes h1{margin-top:10vh}}
+.mcard{text-align:start;background:rgba(29,23,16,.92);border:1px solid var(--line);border-radius:18px;padding:16px 18px;color:#fff4dc;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.mcard:hover,.mcard:focus-visible{border-color:var(--gold);outline:none}
+.mcard.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.mcard .t{font-size:25px;font-weight:900;color:var(--gold)}
+.mcard .w{font-size:15px;line-height:1.45;color:#efe3c8}
+.mcard .l{font-size:13px;color:var(--mute)}
+.mcard .cur-l{display:none;font-size:12px;color:var(--gold);font-weight:700}
+.mcard.cur .cur-l{display:block}
+#modes .foot{color:var(--mute);font-size:13px;margin-top:16px}
+#modesX{position:absolute;top:0;inset-inline-end:0;display:none;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:22px;color:#fff4dc}
+body.has-mode #modesX{display:block}
+#top .tbtns{display:flex;gap:8px;flex:none}
+body.m-play .lrn,body.m-play #tags,body.m-play #aboutBtn{display:none!important}
+#srcAll details{border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:6px 0;background:rgba(255,244,220,.03)}
+#srcAll summary{cursor:pointer;font-weight:700;color:#fff4dc;min-height:32px;line-height:32px}
+#srcAll li b{color:#fff4dc;font-weight:600}
+#gq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:18px}
+#gq span{color:var(--mute);font-size:14px;margin-inline-end:4px}
+#gq button{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:7px 14px;min-height:40px;font-size:14px;color:#fff4dc}
+#gq button[aria-checked="true"]{background:var(--gold);color:#1a130a;border-color:var(--gold);font-weight:700}
+#gqNote{color:var(--mute);font-size:12.5px;margin:6px 0 0}

@@ -1,0 +1,7 @@
+:root{color-scheme:dark;--ink:#f4ecda;--mute:#c9bc9f;--gold:#e2b552;--panel:rgba(20,16,11,.78);--line:rgba(226,181,82,.35)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#120e0a;color:var(--ink);font:16px/1.55 Assistant,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
