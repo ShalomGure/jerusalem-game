@@ -1,0 +1,61 @@
+/* collection: album, toast after a find, the gold compass, set celebrations */
+.ci{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;color:#3a2610;background:radial-gradient(circle at 35% 30%,#f7e3b0,#d8b26a 60%,#a97c35);box-shadow:inset 0 0 0 3px rgba(90,60,20,.35)}
+.ci svg{width:74%;height:74%}
+.ci.coins.mb{background:radial-gradient(circle at 35% 30%,#e6b98a,#b3783f 60%,#7c4c22);color:#3b2010}
+.ci.coins.ms{background:radial-gradient(circle at 35% 30%,#ffffff,#cfd0d6 55%,#8f9099);color:#33343a}
+.ci.vessels{border-radius:12px;background:linear-gradient(160deg,#fff3d0,#efd38f);color:#7a4a12;box-shadow:inset 0 0 0 3px #d4a64a}
+.ci.people{border-radius:12px;background:linear-gradient(160deg,#e6edf8,#b9c8e4);box-shadow:inset 0 0 0 3px #4f6fa8}
+.ci .e{font-size:30px;line-height:1}
+.ci.none{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(226,181,82,.4);color:var(--mute);font-size:26px;font-weight:800;border-radius:12px}
+.ci.big{width:84px;height:84px;margin:0 auto 6px}.ci.big .e{font-size:44px}
+
+#colToast{position:fixed;z-index:24;left:50%;top:38%;transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:min(340px,calc(100vw - 24px))}
+#colToast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#colToast .tb{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#f6ecd3;color:#2a1d0e;border:2px solid #e2b552;border-radius:18px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.5);min-height:64px}
+#colToast .tt{display:flex;flex-direction:column;gap:2px}#colToast b{font-size:17px;color:#5a3509}#colToast .tt span{font-size:14px;color:#6d5d45}
+
+#colNav{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 168px);z-index:11;width:150px;display:none;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 8px;font-size:13px;line-height:1.3;backdrop-filter:blur(8px)}
+body.walk #colNav.on{display:flex}
+#colNav svg{width:30px;height:30px;flex:none;transition:transform .15s linear}
+#colNav span{flex:1}
+#colNav button{background:none;border:0;width:32px;height:32px;font-size:18px;color:var(--mute);flex:none}
+
+#album,#colCel{position:fixed;inset:0;z-index:26;display:none;place-items:center;background:rgba(10,8,5,.7);padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+#colCel{z-index:28}
+#album.open,#colCel.open{display:grid}
+#album .in{background:#1d1710;border:1px solid var(--line);border-radius:18px;max-width:600px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+#album .hd{display:flex;align-items:center;gap:8px}#album h2{flex:1;color:var(--gold);font-size:26px}
+#album .x{background:none;border:0;width:44px;height:44px;font-size:24px;color:var(--mute)}
+#album .sub{margin:6px 0 8px;color:#e8dcc2;font-size:15px}
+#album .pbar{height:10px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-bottom:10px}#album .pbar i{display:block;height:100%;background:var(--gold)}
+#album .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#album .tab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 4px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#album .tab.on{background:var(--gold);color:#1a130a;border-color:var(--gold)}
+#album .tn{font-weight:700;font-size:15px}#album .tc{font-size:13px;opacity:.85}
+#album .sd{font-size:14px;color:var(--mute);margin:10px 0 6px}
+#album .sealb{background:rgba(226,181,82,.15);border:1px solid var(--gold);color:var(--gold);border-radius:12px;padding:6px 10px;font-weight:700;margin-bottom:8px}
+#album .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:440px){#album .grid{grid-template-columns:repeat(2,1fr)}}
+#album .slot{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(226,181,82,.25);border-radius:14px;padding:10px 6px;min-height:118px}
+#album .slot.got{background:rgba(226,181,82,.1);border-color:rgba(226,181,82,.6)}
+#album .slot.sel{outline:2px solid var(--gold)}
+#album .sn{font-size:14px;font-weight:600;text-align:center;line-height:1.25}#album .slot:not(.got) .sn{color:var(--mute);font-weight:400}
+#album .det{margin-top:10px;background:#f6ecd3;color:#2a1d0e;border-radius:16px;padding:14px;text-align:center}
+#album .det h3{color:#5a3509;font-size:22px;margin-bottom:6px}#album .det p{margin:0 0 8px;font-size:17px;line-height:1.5;text-align:start}
+#album .det .src{font-size:13px;color:#6d5d45;text-align:start;margin-top:4px}
+#album .go,#colCel .go{display:block;width:100%;margin-top:10px;background:#7a4a12;color:#fff4dc;font-weight:800;font-size:18px;border:0;border-radius:14px;min-height:52px}
+#album .rw{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}#album .rw h3{color:var(--gold);font-size:18px;margin-bottom:4px}
+#album .rw ul{margin:0;padding-inline-start:4px;list-style:none;font-size:15px;line-height:1.8}
+#album .reset{margin-top:14px;text-align:center}#album .rst{background:none;border:1px solid rgba(255,255,255,.2);border-radius:14px;color:var(--mute);font-size:13px;padding:6px 12px;min-height:40px}
+
+#colCel .card{background:#f6ecd3;color:#2a1d0e;border-radius:18px;max-width:440px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center;font-size:17px;line-height:1.5}
+#colCel .gem{font-size:72px;line-height:1.2}#colCel h3{font-size:23px;color:#5a3509;margin:4px 0 8px}
+#colCel p{margin:6px 0}#colCel p.big{font-size:19px;font-weight:700}#colCel p.small{font-size:15px;color:#6d5d45}
+#colCel .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}#colCel .row .ci{width:42px;height:42px}#colCel .row .ci .e{font-size:22px}
+#colCel .btns{display:flex;gap:8px}#colCel .btns button{flex:1}
+#colCel .alt{display:block;width:100%;margin-top:10px;background:#e6d6b0;color:#2a1d0e;font-weight:700;font-size:17px;border:0;border-radius:14px;min-height:52px}
+#colCel input{font:inherit;font-size:20px;width:100%;padding:10px;border-radius:12px;border:2px solid #c9a86a;background:#fffaf0;text-align:center;color:#2a1d0e}
+#colCel .seals{font-size:30px;letter-spacing:6px;margin:6px 0}
+
+#mlist .colc{border-color:rgba(226,181,82,.5)}#mlist .colc .btns{display:flex;gap:8px;flex-wrap:wrap}#mlist .colc .btns button{flex:1}
+#mlist .colc .btns .alt{background:none;border:1px solid var(--gold);color:var(--gold)}

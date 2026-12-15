@@ -83,7 +83,7 @@ function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)
   [784,988,1319].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;const s0=t+i*.12;
     g.gain.setValueAtTime(0,s0);g.gain.linearRampToValueAtTime(.14,s0+.02);g.gain.exponentialRampToValueAtTime(.001,s0+.9);o.connect(g).connect(AC.destination);o.start(s0);o.stop(s0+1)})}catch(_){}}
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
-function openMissions(){const L=$('#mlist');L.textContent='';if(live.MODE==='play')live.trCard(L);
+function openMissions(){const L=$('#mlist');L.textContent='';if(live.MODE==='play'){live.trCard(L);live.colCard(L)}
   QUESTS.filter(q=>!q.npc&&live.modeHas(q)).sort((a,b)=>(!!a.hunt)-(!!b.hunt)).forEach((q,qi)=>{if(qi===0)L.appendChild(el('h3',live.MODE==='play'?'המרד הגדול, לגדולים יותר':'חוויות במקדש','sec'));if(q.hunt&&live.MODE==='play')L.appendChild(el('h3','עוד משחק','sec'));const a=el('article');const h=el('h3',q.n);if(doneQ[q.id])h.appendChild(el('span','הושלמה ✓','st'));a.append(h,el('p',q.d+(q.siege||q.duel?'':' ('+q.steps.length+' תחנות)')));
     const b=el('button',doneQ[q.id]?'לשחק שוב':'התחלה');b.type='button';b.onclick=()=>q.siege?live.startSiege():startQuest(q);a.appendChild(b);L.appendChild(a)});
   $('#missions').classList.add('open')}

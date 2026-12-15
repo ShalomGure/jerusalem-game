@@ -39,6 +39,7 @@ import './systems/duel.js';
 import './systems/temple-service.js';
 import './ui/modes.js';
 import './systems/kids-trail.js';
+import './systems/collection.js';
 import * as THREE from 'three';
 import {$,wrap} from './core/util.js';
 import {camera,controls,renderer,scene} from './core/renderer.js';
@@ -55,6 +56,7 @@ import {drawMini,talkTick} from './world/interiors.js';
 import {siegeTick,stealthTick} from './systems/siege.js';
 import {NIGHT,nightTick,rideTick} from './systems/npc-quests.js';
 import {duelTick} from './systems/duel.js';
+import {colTick} from './systems/collection.js';
 import {SVS,svcLabel,svcRate,svcTick} from './systems/temple-service.js';
 import {live} from './core/live.js';
 import {GFX,resolutionGovernor} from './core/quality.js';
@@ -79,7 +81,7 @@ renderer.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(raw,.05),t
   if(live.flight&&!live.walk.on){live.flight.k=Math.min(1,live.flight.k+dt/live.flight.dur);const e=live.flight.k<.5?4*live.flight.k**3:1-(-2*live.flight.k+2)**3/2;
     camera.position.lerpVectors(live.flight.p0,live.flight.p1,e);controls.target.lerpVectors(live.flight.t0,live.flight.t1,e);if(live.flight.k>=1)live.flight=null}
   if(live.walk.on)stepWalk(dt);else controls.update();
-  questTick(t);duelTick(dt,t);siegeTick(dt,t);stealthTick(t);talkTick();drawMini(t);rideTick(t);nightTick(t);
+  questTick(t);colTick(dt,t);duelTick(dt,t);siegeTick(dt,t);stealthTick(t);talkTick();drawMini(t);rideTick(t);nightTick(t);
   if(live.flowOn){live.hour=(live.hour+dt*svcRate())%24;timeIn.value=live.hour;setTime(live.hour)}
   CITY.tick(dt,t,{camera,night:NIGHT,war:live.WAR,walk:live.walk,sun,sunDir});svcTick(dt,t);stepPeople(dt,t);stepBirds(t);stepSmoke(dt);
   const fl=.85+.15*Math.sin(t*13)*Math.sin(t*7.3);flames.forEach((f,i)=>{f.scale.set(SVS.fire,(.7+.5*Math.abs(Math.sin(t*6+i*1.7)))*SVS.fire,SVS.fire)});
