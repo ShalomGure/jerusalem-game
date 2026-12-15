@@ -18,7 +18,7 @@ function modeHas(q){return MODE==='play'?gameQ(q):!gameQ(q)}
 SVchips.forEach(b=>b.classList.add('lrn'));
 {const nL=QUESTS.filter(q=>!q.npc&&!gameQ(q)).length,nW=QUESTS.filter(q=>!q.npc&&(q.war||q.siege)).length;
  $('#mlLearn').textContent='הליכה חופשית · סיור מודרך · עבודת המקדש · '+nL+' חוויות במקדש';
- $('#mlPlay').textContent='מסלול משימות לילדים · '+nW+' פרקים · חיפוש אוצרות'}
+ $('#mlPlay').textContent='מסלול משימות לילדים · '+nW+' פרקים · אלבום אוסף · חיפוש אוצרות'}
 function openModes(){document.querySelectorAll('#modes .mcard').forEach(c=>c.classList.toggle('cur',document.body.classList.contains('has-mode')&&c.dataset.m===MODE));
   $('#missions').classList.remove('open');$('#modes').classList.add('open')}
 function closeModes(){$('#modes').classList.remove('open')}
@@ -40,6 +40,7 @@ function buildSrc(){const box=$('#srcAll');if(box.dataset.done)return;box.datase
     QUESTS.filter(q=>!q.npc&&!gameQ(q)).forEach(q=>grp('חוויה: '+q.n,(q.steps||[]).map(s=>[s.t,s.s])));
     grp('שיחות עם הדמויות',NPCS.flatMap(n=>(n.c||[]).map(c=>[n.n+', '+c[0],c[2]])));
     QUESTS.filter(q=>!q.npc&&gameQ(q)).forEach(q=>grp('משחק: '+q.n,(q.steps||[]).map(s=>[s.t,s.s])));
+    live.COL_SETS.forEach(s=>grp('אלבום האוסף: '+s.n,live.COL_ITEMS.filter(i=>i.set===s.id).map(i=>[i.n,i.s])));
     grp('משחק: המצור על החומות',ROUNDS.flatMap(r=>[[r.n,r.src],[r.n+', הסוף',r.endSrc]]))}catch(e){console.warn('sources',e)}}
 function openSrc(){buildSrc();$('#about').classList.add('open')}
 $('#aboutBtn').onclick=openSrc;

@@ -181,6 +181,7 @@ function drawMini(t){if(!live.walk.on||t-mmT<.15)return;mmT=t;const W=mm.width,S
   for(const h of HOUSE_INFO){mg.fillStyle='#7a4a24';mg.fillRect(X(h.r[0]),Z(h.r[2]),(h.r[1]-h.r[0])*S,(h.r[3]-h.r[2])*S)}
   NPCS.forEach(N=>{if(N.p.hide)return;const tk=N.task&&!doneQ[N.task];mg.fillStyle=tk?'#d9573b':'#e2b552';mg.beginPath();mg.arc(X(N.p.x),Z(N.p.z),tk?4.5:3,0,7);mg.fill();if(tk){mg.fillStyle='#fff';mg.font='bold 8px sans-serif';mg.textAlign='center';mg.fillText('!',X(N.p.x),Z(N.p.z)+3)}});
   if(live.Q&&!live.Q.fin&&!live.Q.reward){const st=live.Q.q.hunt?null:live.Q.q.steps[live.Q.i];if(st&&st.p){mg.fillStyle='#d9573b';mg.beginPath();mg.arc(Math.max(4,Math.min(W-4,X(st.p[0]))),Math.max(4,Math.min(W-4,Z(st.p[2]))),4,0,7);mg.fill()}}
+  live.colMini(mg,X,Z,W);
   mg.save();mg.translate(W/2,W/2);mg.rotate(-live.walk.yaw);mg.fillStyle='#1a130a';mg.beginPath();mg.moveTo(0,-7);mg.lineTo(5,6);mg.lineTo(0,3);mg.lineTo(-5,6);mg.closePath();mg.fill();mg.restore();
   mg.strokeStyle='rgba(0,0,0,.4)';mg.strokeRect(.5,.5,W-1,W-1)}
 const camV=new THREE.Vector3(),headV=new THREE.Vector3(),dirV=new THREE.Vector3();
